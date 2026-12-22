@@ -25,9 +25,18 @@ namespace Timer
 
         private void btnIniciar_Click(object sender, EventArgs e)
         {
-            restante = 10;
-            lblTiempo.Text = restante.ToString();
-            timer1.Start();
+            
+            if (int.TryParse(txtSegundos.Text, out int segundos)&& segundos > 0)
+            {
+                lblTiempo.ForeColor = Color.Turquoise;
+                restante = segundos;
+                lblTiempo.Text = restante.ToString();
+                timer1.Start();
+            }
+            else
+            {
+                MessageBox.Show("Ingrese un número válido de segundos.");
+            }
         }
         private void btnDetener_Click(object sender, EventArgs e)
         {
@@ -39,12 +48,25 @@ namespace Timer
         {
             restante--;
             lblTiempo.Text = restante.ToString();
-
+            
+            if (restante <= 3)
+            {
+                lblTiempo.ForeColor = Color.Red;
+            }
             if (restante == 0)
             {
                 timer1.Stop(); // Evita que baje a negativos
                 MessageBox.Show("¡Tiempo!");
             }
+        }
+
+        private void btnReiniciar_Click(object sender, EventArgs e)
+        {
+            timer1.Stop();
+            restante = 10;
+            txtSegundos.Text = "10";
+            lblTiempo.Text = restante.ToString();
+            lblTiempo.ForeColor = Color.Turquoise;
         }
     }
 }
